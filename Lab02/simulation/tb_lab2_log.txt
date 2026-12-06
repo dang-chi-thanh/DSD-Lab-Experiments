@@ -1,0 +1,13 @@
+EDA Playground - Icarus Verilog 12.0 - run 2026-12-01 14:53:41 UTC
+[2026-12-01 14:53:41 UTC] iverilog '-g2012' '-s' 'tb_lab2' design.sv testbench.sv  && unbuffer vvp a.out
+VCD info: dumpfile lab2.vcd opened for output.
+Ex1 hex7seg      : 16 patterns checked, errors so far = 0
+Ex2 alu4         : 2048 vectors checked, errors so far = 0
+Ex3 storage      : latch/FF/reset/enable checks, errors so far = 0
+Ex4 stopwatch    : after 75 s display = 01:15 (expect 01:15), ID = 2468, errors so far = 0
+Ex4 stop & clear : errors so far = 0
+Ex5 lfsr8        : period = 255 (expect 255), errors so far = 0
+Ex5 knight rider : one LED lit, bounced at MSB 1 time(s), errors so far = 0
+RESULT: 0 errors -> PASS
+testbench.sv:111: $finish called at 107391000 (1ps)
+Done

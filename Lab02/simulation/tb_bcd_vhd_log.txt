@@ -1,0 +1,10 @@
+EDA Playground - GHDL 5.1.1 - run 2026-12-01 14:55:11 UTC
+[2026-12-01 14:55:11 UTC] ghdl -i '--std=08'  design.vhd testbench.vhd  && ghdl -m '--std=08'  tb && ghdl -r  tb
+analyze design.vhd
+analyze testbench.vhd
+elaborate tb
+testbench.vhd:19:5:@751ns:(report note): after 37 counts: 37
+testbench.vhd:23:5:@1211ns:(report note): after 60 counts: 00
+testbench.vhd:29:24:@1371ns:(report note): RESULT: 0 errors -> PASS
+simulation finished @1371ns
+Done
