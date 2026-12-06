@@ -1,7 +1,7 @@
 # Quartus II build output
 db/
 incremental_db/
-simulation/
+simulation/out/
 greybox_tmp/
 *.sof
 *.pof

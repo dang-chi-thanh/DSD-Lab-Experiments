@@ -1,57 +1,78 @@
-# Digital System Design Lab (EE117IU) — Labs 1–5
+# DSD-Lab-Experiments
 
-- **Course:** EE117IU – Digital System Design Laboratory, International University, VNU-HCMC
-- **Instructor:** Dr. Vo Minh Thanh
-- **Student:** Đặng Chí Thành – EEEEIU23023
-- **Board:** Terasic DE2 (Altera Cyclone II EP2C35F672C6, 50 MHz clock)
-- **Tools:** Quartus II 9.0 (Classic Timing Analyzer), ModelSim, Icarus Verilog / EDA Playground
+Digital System Design Laboratory Experiments
 
-## Labs
+| | |
+|---|---|
+| **Student name** | Đặng Chí Thành |
+| **Student ID** | EEEEIU23023 |
+| **Course** | EE117IU – Digital System Design Laboratory, International University, VNU-HCMC |
+| **Instructor** | Dr. Vo Minh Thanh |
+| **Semester** | Semester 1, 2026–2027 |
+| **GitHub username** | [dang-chi-thanh](https://github.com/dang-chi-thanh) |
+| **Board / tools** | Terasic DE2 (Cyclone II EP2C35F672C6), Quartus II 9.0, ModelSim, Icarus Verilog / EDA Playground |
 
-| Lab | Topic | Experiments | Folder | Report |
-|-----|-------|-------------|--------|--------|
-| 1 | Basic combinational circuits in three modeling styles (dataflow, behavioral, gate-level/structural): logic gates, half/full adder, 4-bit ripple carry adder, 2:1 / 4:1 / 16:1 multiplexers | 7 | [Lab1](Lab1) | [PDF](Lab1/report/EEEEIU23023_DangChiThanh_Lab1_Report.pdf) |
-| 2 | Combinational and sequential building blocks: 7-segment decoder, 4-bit ALU, latches and flip-flops, clock enables and BCD stopwatch, shift registers and LFSR, mixed Verilog/VHDL | 6 | [Lab2](Lab2) | [PDF](Lab2/report/DSD_Lab2_DangChiThanh_EEEEIU23023.pdf) |
-| 3 | Finite state machines and memories: key synchronizer, "1011" Moore/Mealy detector, traffic-light controller, ROM scroller, RAM recorder | 5 | [Lab3](Lab3) | [PDF](Lab3/report/DSD_Lab3_DangChiThanh_EEEEIU23023.pdf) |
-| 4 | Building blocks of a MIPS CPU: PC, adder, instruction memory, fetch, mux/sign-extend, register file, ALU, data memory, R-type datapath | 10 | [Lab4](Lab4) | [PDF](Lab4/report/DSD_Lab4_Building_Blocks_of_CPU_Design_DangChiThanh.pdf) |
-| 5 | Single-cycle MIPS processor: controller, datapath, complete CPU, CPU on the DE2, `bne` and `ori` extension | 6 | [Lab5](Lab5) | [PDF](Lab5/report/DSD_Lab5_Single_Cycle_Microprocessor_Design_DangChiThanh.pdf) |
+## Course objectives
 
-Each lab folder has its own README with the experiment list, build and simulation steps, results and photos.
+- Describe combinational and sequential circuits in Verilog and VHDL using dataflow, behavioral and structural styles.
+- Verify every design with self-checking testbenches before it goes to hardware.
+- Implement designs on an FPGA: pin assignment, synthesis, timing analysis (Fmax), programming and testing on the board.
+- Design with a single clock, clock enables, synchronized inputs, FSMs and the controller–datapath structure.
+- Use embedded memories (ROM, RAM) and build the blocks of a processor.
+- Build and verify a complete MIPS microprocessor (single-cycle and multicycle) and run programs on the FPGA.
 
-## Repository layout
+## Laboratory experiments
+
+| Experiment | Title | Status |
+|---|---|---|
+| [Lab01](Lab01) | Basic Combinational Logic Circuits in FPGA using Verilog | Completed |
+| [Lab02](Lab02) | Arithmetic, Display and Sequential Building Blocks in FPGA using Verilog and VHDL | Completed |
+| [Lab03](Lab03) | Finite State Machines, Controller-Datapath Design and Memories (ROM, RAM) in FPGA using Verilog and VHDL | Completed |
+| [Lab04](Lab04) | Basic Building Blocks of the Single-Cycle Microprocessor using Verilog | Completed |
+| [Lab05](Lab05) | Single-Cycle MIPS Microprocessor Design using Verilog | Completed |
+| [Lab06](Lab06) | Design of a Multicycle MIPS Microprocessor on an FPGA Kit | In Progress |
+| [Lab07](Lab07) | To be announced | Not Started |
+| [Lab08](Lab08) | To be announced | Not Started |
+
+## Repository structure
 
 ```
-DSD-Labs/
-├── Lab1/   Ex1..Ex7/<Model>/ (module, DE2 top level, testbench)    images/  report/
-├── Lab2/   quartus/ (lab2_ex1..6.v, bcd_counter_vhd.vhd, lab2.qpf/.qsf)  sim/  images/  report/
-├── Lab3/   quartus/Ex1..Ex5/ (one Quartus project per experiment)      sim/  images/  report/
-├── Lab4/   rtl/  board/  tb/  prog/  quartus/  sim/                      images/  report/
-├── Lab5/   rtl/  exp6/  board/  tb/  prog/  quartus/  sim/               images/  report/
+DSD-Lab-Experiments/
+├── README.md
 ├── .gitignore
-└── README.md
+├── Lab01/
+│   ├── README.md        experiment description and results
+│   ├── src/             Verilog/VHDL design sources (+ Quartus .qpf/.qsf with the DE2 pin assignments)
+│   ├── testbench/       testbenches and test vectors
+│   ├── simulation/      simulation logs, waveforms, simulation scripts
+│   ├── evidence/        board photos, Flow Summary, Fmax, RTL/State Machine Viewer screenshots
+│   └── report/          laboratory report (PDF)
+├── Lab02/ … Lab08/      same structure
 ```
 
-## Simulation results
+## Completion summary
 
-| Lab | Testbench | Result |
-|-----|-----------|--------|
-| 1 | 19 self-checking testbenches (ModelSim) | all PASSED |
-| 2 | `tb_lab2.v` (Ex1–Ex5), `tb_bcd_vhd.vhd` (Ex6) | 0 errors → PASS |
-| 3 | `tb_lab3.v` (Ex1–Ex5) | 0 errors → PASS |
-| 4 | `sim/run_all.sh` (12 testbenches) | all PASS |
-| 5 | `sim/run_all.sh` (unit tests, `memfile`, `fib`, Exp. 6 programs) | all PASS |
+| Experiment | Source | Testbench | Simulation | FPGA evidence | Report |
+|---|---|---|---|---|---|
+| Lab01 | ✔ | ✔ (19 testbenches, all PASSED) | ✔ | ✔ | ✔ |
+| Lab02 | ✔ | ✔ (0 errors → PASS) | ✔ | ✔ | ✔ |
+| Lab03 | ✔ | ✔ (0 errors → PASS) | ✔ | ✔ | ✔ |
+| Lab04 | ✔ | ✔ (12 testbenches, all PASS) | ✔ | ✔ | ✔ |
+| Lab05 | ✔ | ✔ (all PASS, incl. `memfile` and `fib`) | ✔ | ✔ | ✔ |
+| Lab06 | in progress | | | | |
+| Lab07 | | | | | |
+| Lab08 | | | | | |
 
-## Notes for Quartus II 9.0 and the DE2
+## Notes for the DE2 and Quartus II 9.0
 
-The handouts are written for the DE2-115 (Cyclone IV E) and TimeQuest. Everything here was built for the **DE2 (Cyclone II)** with Quartus II 9.0, so:
+The handouts target the DE2-115 (Cyclone IV E) and TimeQuest. All designs here were built for the **DE2 (Cyclone II)** with **Quartus II 9.0**:
 
-- Pin assignments are the DE2 ones (inside each `.qsf`), and Fmax comes from the Classic Timing Analyzer.
-- `$clog2` is not supported, so counter widths are written as explicit `localparam`s.
-- `$readmemh` with a parameter as file name gives error 10853. Lab 5 uses `board/imem_de2.v` with literal file names instead.
-- The Cyclone II has M4K memory blocks (synchronous read). Memories with an asynchronous read (register file, data memory, instruction ROM) are built from logic elements and registers.
-- `.dat` program files must be in the Quartus project folder (`quartus/`).
+- DE2 pin assignments (stored in each `.qsf`); Fmax from the Classic Timing Analyzer.
+- `$clog2` is not supported, so counter widths are explicit `localparam`s.
+- `$readmemh` with a parameter as the file name gives error 10853, so file names are written as literals.
+- The Cyclone II has M4K blocks with a synchronous read; memories with an asynchronous read are built from logic elements.
 
-Build outputs (`db/`, `incremental_db/`, `*.sof`, `*.pof`, reports) and videos are not in the repository; see `.gitignore`.
+Build outputs (`db/`, `incremental_db/`, `*.sof`, reports) and videos are excluded by `.gitignore`.
 
 ---
 Coursework for EE117IU. Please do not copy it for your own submission.
