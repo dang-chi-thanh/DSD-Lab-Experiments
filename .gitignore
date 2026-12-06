@@ -1,0 +1,32 @@
+# Quartus II build output
+db/
+incremental_db/
+simulation/
+greybox_tmp/
+*.sof
+*.pof
+*.rpt
+*.summary
+*.smsg
+*.done
+*.pin
+*.qws
+*.jdi
+*.cdf
+*.bak
+*.qarlog
+
+# Simulation output
+sim/out/
+work/
+transcript
+*.vcd
+*.vvp
+*.wlf
+
+# Media and temporary files
+*.mp4
+*.mov
+~$*
+Thumbs.db
+desktop.ini

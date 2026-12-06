@@ -1,0 +1,13 @@
+registers after the program (non-zero):
+  $8  ($t0  ) = 0x00000070 = 112
+  $16 ($s0  ) = 0x00000021 = 33
+  $17 ($s1  ) = 0x00000021 = 33
+  $18 ($s2  ) = 0x00000063 = 99
+  $19 ($s3  ) = 0x00000021 = 33
+  $20 ($s4  ) = 0x00000063 = 99
+  $21 ($s5  ) = 0x00000084 = 132
+data memory (written words):
+  mem[100] (word 25) = 0x00000021 = 33
+  mem[104] (word 26) = 0x00000063 = 99
+  mem[108] (word 27) = 0x00000084 = 132
+instructions executed: 11

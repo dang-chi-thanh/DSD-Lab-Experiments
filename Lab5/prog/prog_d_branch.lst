@@ -1,0 +1,10 @@
+addr      machine    assembly
+00000000  20080000   addi $t0, $zero, 0       # sum = 0
+00000004  20090001   addi $t1, $zero, 1       # i = 1
+00000008  200a000b   addi $t2, $zero, 11      # limit = 11
+0000000c  112a0003   loop:   beq  $t1, $t2, done      # if i == 11 leave the loop (taken once, not taken 10 times)
+00000010  01094020   add  $t0, $t0, $t1       # sum = sum + i
+00000014  21290001   addi $t1, $t1, 1         # i = i + 1
+00000018  08000003   j    loop                # back to the test
+0000001c  ac080000   done:   sw   $t0, 0($zero)       # mem[0] = 55 = 0x37
+00000020  08000008   end:    j    end                 # stop here (the PC stays at end)

@@ -1,0 +1,37 @@
+[2026-12-01 17:10:04 UTC] iverilog '-g2012' '-s' 'tb_lab3' design.sv testbench.sv  && unbuffer vvp a.out
+VCD info: dumpfile lab3.vcd opened for output.
+Ex1 key_pulse  : 3 presses (5, 40, 200 clocks) -> presses = 3, pulses = 3 of 1 clock, level count = 245 -> cleared by KEY0, errors = 0
+Ex2  bit x | Mealy z before | Moore st z | Mealy st
+       1  1 |       0        |    1    0  |    1
+       2  0 |       0        |    2    0  |    2
+       3  1 |       0        |    3    0  |    3
+       4  1 |       1        |    4    1  |    1
+       5  0 |       0        |    2    0  |    2
+       6  1 |       0        |    3    0  |    3
+       7  1 |       1        |    4    1  |    1
+       8  1 |       0        |    1    0  |    1
+       9  0 |       0        |    2    0  |    2
+      10  1 |       0        |    3    0  |    3
+      11  1 |       1        |    4    1  |    1
+Ex2 seq1011    : 11 bits, detections = 3, history = 10111011, errors = 0
+Ex3  state 1 lasted 2 s
+Ex3  state 2 lasted 1 s
+Ex3  state 3 lasted 8 s
+Ex3  state 4 lasted 2 s
+Ex3  state 5 lasted 1 s
+Ex3  state 0 lasted 8 s
+Ex3  KEY1 at t = 7 in state 0: t -> 2, yellow after 2 more s, req cleared = 1
+Ex3  KEY1 at t = 2 in state 3: phase ended normally (state 4)
+Ex3 traffic    : cycle 8-2-1-8-2-1 s, fast green = 32 clocks (CLK_HZ/10 = 4 per s), unsafe lamp states = 0, errors = 0
+Ex4  after 5 steps HEX4..HEX0 = 0001001 0000110 1000111 1000111 1000000 (H E L L O), LEDR = 5
+Ex4  SW1-0 = 0: 4 steps in 4 s
+Ex4  SW1-0 = 1: 8 steps in 4 s
+Ex4  SW1-0 = 2: 16 steps in 4 s
+Ex4  SW1-0 = 3: 32 steps in 4 s
+Ex4 scroller   : HELLO, wrap after 28 characters, 1/2/4/8 per s, pause, errors = 0
+Ex5  play (len = 3): 3c a5 81 3c a5
+Ex5  play (len = 4): 3c a5 81 0f 3c a5
+Ex5  after 12 + 2 more stores: len = 16, LEDG2 (full) = 1
+Ex5 recorder   : clear -> len = 0, SW17 = 1 stays in REC (LEDG0 = 1), errors = 0
+RESULT: 0 errors -> PASS
+testbench.sv:196: $finish called at 85320000 (1ps)

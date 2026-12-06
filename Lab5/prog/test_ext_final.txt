@@ -1,0 +1,8 @@
+registers after the program (non-zero):
+  $8  ($t0  ) = 0x00008001 = 32769
+  $9  ($t1  ) = 0x000080f1 = 33009
+  $11 ($t3  ) = 0x0000000f = 15
+data memory (written words):
+  mem[ 84] (word 21) = 0x0000000f = 15
+  mem[ 88] (word 22) = 0x000080f1 = 33009
+instructions executed: 22
