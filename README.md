@@ -1,16 +1,16 @@
-# Digital System Design Lab (EE117IU) — Labs 2–5
+# Digital System Design Lab (EE117IU) — Labs 1–5
 
-**Student:** Đặng Chí Thành — EEEEIU23023
-**School:** International University, VNU-HCMC — School of Electrical Engineering
-**Board:** Terasic DE2 (Altera Cyclone II EP2C35F672C6, 50 MHz clock)
-**Tools:** Quartus II 9.0 (Classic Timing Analyzer), Icarus Verilog / EDA Playground, ModelSim
-
-Lab 1 is in its own repository: [DSD-Lab1](https://github.com/dang-chi-thanh/DSD-Lab1).
+- **Course:** EE117IU – Digital System Design Laboratory, International University, VNU-HCMC
+- **Instructor:** Dr. Vo Minh Thanh
+- **Student:** Đặng Chí Thành – EEEEIU23023
+- **Board:** Terasic DE2 (Altera Cyclone II EP2C35F672C6, 50 MHz clock)
+- **Tools:** Quartus II 9.0 (Classic Timing Analyzer), ModelSim, Icarus Verilog / EDA Playground
 
 ## Labs
 
 | Lab | Topic | Experiments | Folder | Report |
 |-----|-------|-------------|--------|--------|
+| 1 | Basic combinational circuits in three modeling styles (dataflow, behavioral, gate-level/structural): logic gates, half/full adder, 4-bit ripple carry adder, 2:1 / 4:1 / 16:1 multiplexers | 7 | [Lab1](Lab1) | [PDF](Lab1/report/EEEEIU23023_DangChiThanh_Lab1_Report.pdf) |
 | 2 | Combinational and sequential building blocks: 7-segment decoder, 4-bit ALU, latches and flip-flops, clock enables and BCD stopwatch, shift registers and LFSR, mixed Verilog/VHDL | 6 | [Lab2](Lab2) | [PDF](Lab2/report/DSD_Lab2_DangChiThanh_EEEEIU23023.pdf) |
 | 3 | Finite state machines and memories: key synchronizer, "1011" Moore/Mealy detector, traffic-light controller, ROM scroller, RAM recorder | 5 | [Lab3](Lab3) | [PDF](Lab3/report/DSD_Lab3_DangChiThanh_EEEEIU23023.pdf) |
 | 4 | Building blocks of a MIPS CPU: PC, adder, instruction memory, fetch, mux/sign-extend, register file, ALU, data memory, R-type datapath | 10 | [Lab4](Lab4) | [PDF](Lab4/report/DSD_Lab4_Building_Blocks_of_CPU_Design_DangChiThanh.pdf) |
@@ -22,6 +22,7 @@ Each lab folder has its own README with the experiment list, build and simulatio
 
 ```
 DSD-Labs/
+├── Lab1/   Ex1..Ex7/<Model>/ (module, DE2 top level, testbench)    images/  report/
 ├── Lab2/   quartus/ (lab2_ex1..6.v, bcd_counter_vhd.vhd, lab2.qpf/.qsf)  sim/  images/  report/
 ├── Lab3/   quartus/Ex1..Ex5/ (one Quartus project per experiment)      sim/  images/  report/
 ├── Lab4/   rtl/  board/  tb/  prog/  quartus/  sim/                      images/  report/
@@ -34,6 +35,7 @@ DSD-Labs/
 
 | Lab | Testbench | Result |
 |-----|-----------|--------|
+| 1 | 19 self-checking testbenches (ModelSim) | all PASSED |
 | 2 | `tb_lab2.v` (Ex1–Ex5), `tb_bcd_vhd.vhd` (Ex6) | 0 errors → PASS |
 | 3 | `tb_lab3.v` (Ex1–Ex5) | 0 errors → PASS |
 | 4 | `sim/run_all.sh` (12 testbenches) | all PASS |
