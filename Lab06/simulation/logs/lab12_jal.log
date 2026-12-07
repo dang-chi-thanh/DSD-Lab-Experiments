@@ -1,0 +1,102 @@
+[2026-12-07 02:19:02 UTC] ./run.bash   (STEP=12, EDA Playground, Icarus Verilog 12.0)
+
+$ cd ext_jal/prog; python3 asm.py jal_test.asm jal
+13 words, 14 instructions executed, 50 cycles, CPI = 3.571
+
+$ unit tests of the changed modules: tb_maindec, tb_controller (jal)
+lw  : 5 cycles checked
+sw  : 4 cycles checked
+R   : 4 cycles checked
+beq : 3 cycles checked
+addi: 4 cycles checked
+j   : 3 cycles checked
+jal : 3 cycles checked
+maindec FSM: 0 errors -> PASS
+ok  fetch: PC+4      pcen=1 alucontrol=010
+ok  decode: BTA      pcen=0 alucontrol=010
+ok  beq not taken    pcen=0 alucontrol=110
+ok  beq taken        pcen=1 alucontrol=110
+ok  R-type sub       pcen=0 alucontrol=110
+ok  sub, zero=1      pcen=0 alucontrol=110
+ok  jal: PC <- addr  pcen=1 alucontrol=010
+ok  jal: R31 <- PC   regwrite=1 regdst=10 memtoreg=10
+controller: 0 errors -> PASS
+
+$ tb_top +cov  program prog/jal  (jal CPU)
+14 instructions, 50 cycles, CPI = 3.571
+FSM coverage: state visits S0..S12:
+ S0:15 S1:14 S2:2 S3:0 S4:0 S5:2 S6:0 S7:0 S8:2 S9:6 S10:6 S11:1 S12:3
+states covered 9/13, transitions covered 13/19
+0 errors -> PASS: all instructions work
+
+$ tb_top +cov  program prog/main  (jal CPU)
+16 instructions, 62 cycles, CPI = 3.875
+FSM coverage: state visits S0..S12:
+ S0:17 S1:16 S2:3 S3:1 S4:1 S5:2 S6:7 S7:7 S8:2 S9:3 S10:3 S11:1 S12:0
+states covered 12/13, transitions covered 17/19
+0 errors -> PASS: all instructions work
+
+$ tb_top +cov  program prog/memtest  (jal CPU)
+8 instructions, 34 cycles, CPI = 4.250
+FSM coverage: state visits S0..S12:
+ S0:9 S1:8 S2:5 S3:2 S4:2 S5:3 S6:1 S7:1 S8:0 S9:2 S10:2 S11:0 S12:0
+states covered 10/13, transitions covered 13/19
+0 errors -> PASS: all instructions work
+
+$ tb_top +cov  program prog/rtype  (jal CPU)
+8 instructions, 32 cycles, CPI = 4.000
+FSM coverage: state visits S0..S12:
+ S0:9 S1:8 S2:0 S3:0 S4:0 S5:0 S6:5 S7:5 S8:0 S9:3 S10:3 S11:0 S12:0
+states covered 6/13, transitions covered 7/19
+0 errors -> PASS: all instructions work
+
+$ tb_top +cov  program prog/fpga  (jal CPU)
+16 instructions, 62 cycles, CPI = 3.875
+FSM coverage: state visits S0..S12:
+ S0:17 S1:16 S2:3 S3:1 S4:1 S5:2 S6:7 S7:7 S8:2 S9:3 S10:3 S11:1 S12:0
+states covered 12/13, transitions covered 17/19
+0 errors -> PASS: all instructions work
+
+$ BUG 1 (maindec: JAL RegDst = 00)
+  tb_maindec: ERROR op=000011 S12: controls 10010001000001000 expected 10010001010001000
+  tb_maindec: maindec FSM: 1 errors -> FAIL
+  tb_top: ERROR pc 00000004: reg write $0=00000008, expected kind 1 $31=00000008
+  tb_top: ASSERTION FAILED at 85: JAL: must write R[31] = PC (state S12)
+  tb_top: ERROR pc 00000004: reg write $0=00000008, expected kind 1 $31=00000008
+  tb_top: ASSERTION FAILED at 255: JAL: must write R[31] = PC (state S12)
+
+$ BUG 2 (datapath: WD3 = ALUOut instead of PC)
+  tb_maindec: maindec FSM: 0 errors -> PASS
+  tb_top: ERROR pc 00000004: reg write $31=00000014, expected kind 1 $31=00000008
+  tb_top: ASSERTION FAILED at 85: JAL: must write R[31] = PC (state S12)
+  tb_top: ERROR pc 00000004: reg write $31=00000014, expected kind 1 $31=00000008
+  tb_top: ASSERTION FAILED at 255: JAL: must write R[31] = PC (state S12)
+
+$ BUG 3 (maindec: JAL PCSrc = 01)
+  tb_maindec: ERROR op=000011 S12: controls 10010001010000100 expected 10010001010001000
+  tb_maindec: maindec FSM: 1 errors -> FAIL
+  tb_top: ERROR instr 2: pc=00000014 expected 0000000c
+  tb_top: ERROR pc 0000000c: 3 cycles, expected 4
+  tb_top: ERROR pc 0000000c: 0 writes, expected 1
+  tb_top: ERROR instr 3: pc=00000018 expected 00000010
+
+$ tb_cpu_board_jal (FPGA wrapper, program prog/jal)
+STEP mode:
+  press 1: state S1  PC=00000004
+  press 2: state S9  PC=00000004
+  press 3: state S10  PC=00000004
+  press 4: state S0  PC=00000004
+  press 5: state S1  PC=00000008
+  press 6: state S12  PC=00000008
+  press 7: state S0  PC=0000000c
+ok  PC           = 0000000c
+ok  R[31]        = 00000008
+ok  cycles       = 00000007
+RUN mode:
+ok  R[31]        = 00000028
+ok  R[7]         = 00000007
+ok  R[2]         = 00000002
+ok  Mem[80]      = 00000008
+ok  Mem[84]      = 00000007
+ok  cycles       = 00000032
+cpu_board_jal: done LED = 1, 0 errors -> PASS

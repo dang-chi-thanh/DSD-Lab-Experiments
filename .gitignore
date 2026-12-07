@@ -30,3 +30,6 @@ transcript
 ~$*
 Thumbs.db
 desktop.ini
+
+# Lab06 simulation run directory
+src/sim/

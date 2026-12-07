@@ -1,0 +1,132 @@
+[2026-12-07 02:25:21 UTC] ./run.bash -> bash extras.txt   (EDA Playground, Icarus Verilog 12.0)
+(Ex9-2 tb_top part from the rerun at 02:26 after copying cpu_*.tv into sim/)
+
+$ Ex1-1  tb_mux3 + explicit check s = 11 -> d2
+ok  s=11 d0=1 d1=2 d2=A -> y=a (= d2)
+mux3: 16384 tests, 0 errors -> PASS
+
+$ Ex1-2  mux4 with d1 and d2 swapped (bug) -> tb_mux4
+ERROR s=01 y=0 exp 1
+ERROR s=01 y=0 exp 1
+mux4: 262144 tests, 122880 errors -> FAIL
+
+$ Ex2-Q1  flopenr with SYNCHRONOUS reset -> tb_flopenr
+  52 en=1 d=00000008 q=00000008 ok
+  53 ERROR q=00000008 expected 00000000
+flopenr: 1 errors -> FAIL
+
+$ Ex3-1  alu.tv + 3 slt-with-overflow vectors
+ok #16: ctl=111 a=80000000 b=00000001 -> 00000001 z=0
+ok #17: ctl=111 a=7fffffff b=ffffffff -> 00000000 z=1
+ok #18: ctl=111 a=c0000000 b=40000001 -> 00000001 z=0
+alu: 19 vectors, 0 errors -> PASS
+
+$ Ex3-2  alu.v without '^ ovf' (mutant M7)
+ERROR #14: ctl=111 a=80000000 b=7fffffff -> 00000000 z=1 (exp 00000001 z=0)
+ERROR #15: ctl=111 a=7fffffff b=80000000 -> 00000001 z=0 (exp 00000000 z=1)
+ERROR #16: ctl=111 a=80000000 b=00000001 -> 00000000 z=1 (exp 00000001 z=0)
+ERROR #17: ctl=111 a=7fffffff b=ffffffff -> 00000001 z=0 (exp 00000000 z=1)
+ERROR #18: ctl=111 a=c0000000 b=40000001 -> 00000000 z=1 (exp 00000001 z=0)
+alu: 19 vectors, 5 errors -> FAIL
+
+$ Ex6-1  fetch with PCEn = 1, IRWrite = 0 in the 2nd FETCH (k = 1)
+cyc pcen irwrite pc        adr       readdata  instr(IR)
+  0  1    1     00000000  00000000  20020005  00000000
+  1  0    0     00000004  00000004  2003000c  20020005
+  2  1    0     00000004  00000004  2003000c  20020005
+ERROR after fetch 1: IR=20020005 (exp 2003000c) PC=00000008 (exp 00000008)
+  3  0    0     00000008  00000008  2067fff7  20020005
+ERROR in hold 1: IR or PC changed
+  4  1    1     00000008  00000008  2067fff7  20020005
+  5  0    0     0000000c  0000000c  00e22025  2067fff7
+  6  1    1     0000000c  0000000c  00e22025  2067fff7
+  7  0    0     00000010  00000010  00642824  00e22025
+dp_fetch: 2 errors -> FAIL
+
+$ Ex6-2  fetch trace with ALUResult
+cyc pcen irwrite pc        adr       readdata  instr(IR) aluresult
+  0  1    1     00000000  00000000  20020005  00000000  00000004
+  1  0    0     00000004  00000004  2003000c  20020005  00000008
+  2  1    1     00000004  00000004  2003000c  20020005  00000008
+  3  0    0     00000008  00000008  2067fff7  2003000c  0000000c
+  4  1    1     00000008  00000008  2067fff7  2003000c  0000000c
+  5  0    0     0000000c  0000000c  00e22025  2067fff7  00000010
+  6  1    1     0000000c  0000000c  00e22025  2067fff7  00000010
+  7  0    0     00000010  00000010  00642824  00e22025  00000014
+dp_fetch: 0 errors -> PASS
+
+$ Ex7-2  rtype.asm + slt $8, $7, $2 ; 9 instructions
+9 words, 9 instructions executed, 36 cycles, CPI = 4.000
+ 32 S0   00000020 00e23822 | 00000020 00000004 00000024 | 0  $2  00000025
+ 33 S1   00000024 00e2402a | 00000024 000100a8 000100cc | 0  $2  00000024
+ 34 S6   00000024 00e2402a | fffffffe 00000005 00000001 | 0  $2  000100cc
+ 35 S7   00000024 00e2402a | 00000024 00000005 00000029 | 1  $8  00000001
+registers: $2=5 $3=12 $4=7 $5=11 $6=0 $7=-2 $8=1
+dp_rtype: 36 cycles, 0 errors -> PASS
+
+$ Ex7-3  addi with S7 instead of S10
+cyc st   pc       instr    | srca     srcb     aluresult| rw reg aluout
+  0 S0   00000000 00000000 | 00000000 00000004 00000004 | 0  $0  00000000
+  1 S1   00000004 20020005 | 00000004 00000014 00000018 | 0  $2  00000004
+  2 S9   00000004 20020005 | 00000000 00000005 00000005 | 0  $2  00000018
+  3 S7*  00000004 20020005 | 00000004 xxxxxxxx xxxxxxxx | 1  $0  00000005
+  4 S0   00000004 20020005 | 00000004 00000004 00000008 | 0  $2  xxxxxxxx
+  5 S1   00000008 2003000c | 00000008 00000030 00000038 | 0  $3  00000008
+  6 S9   00000008 2003000c | 00000000 0000000c 0000000c | 0  $3  00000038
+  7 S7*  00000008 2003000c | 00000008 xxxxxxxx xxxxxxxx | 1  $0  0000000c
+  8 S0   00000008 2003000c | 00000008 00000004 0000000c | 0  $3  xxxxxxxx
+  9 S1   0000000c 2067fff7 | 0000000c ffffffdc ffffffe8 | 0  $7  0000000c
+ 10 S9   0000000c 2067fff7 | xxxxxxxx fffffff7 xxxxxxxx | 0  $7  ffffffe8
+ 11 S7*  0000000c 2067fff7 | 0000000c xxxxxxxx xxxxxxxx | 1  $31 xxxxxxxx
+ERROR $2 = xxxxxxxx, expected 00000005
+ERROR $3 = xxxxxxxx, expected 0000000c
+ERROR $4 = xxxxxxxx, expected 00000007
+ERROR $5 = xxxxxxxx, expected 0000000b
+ERROR $6 = 0000000X, expected 00000000
+ERROR $7 = xxxxxxxx, expected fffffffe
+registers: $2=x $3=x $4=x $5=x $6=X $7=x
+dp_rtype: 32 cycles, 6 errors -> FAIL
+
+$ Ex8-1  ctrl_words.vh: S8 with PCSrc = 00
+ 32 S1   00000024 10800001 | 00000024 00000004 00000028 z0 | pcen0 pcnext 00000028 | rw0 $0  00000024 | mw0
+ 33 S8   00000024 10800001 | 00000000 00000000 00000000 z1 | pcen1 pcnext 00000000 | rw0 $0  00000028 | mw0
+ 34 S0   00000000 10800001 | 00000000 00000004 00000004 z0 | pcen1 pcnext 00000004 | rw0 $0  00000000 | mw0
+ 35 S1   00000004 20020005 | 00000004 00000014 00000018 z0 | pcen0 pcnext 00000018 | rw0 $2  00000004 | mw0
+ERROR $2 = 00000005, expected 00000007
+ERROR $4 = 00000007, expected 00000001
+ERROR $5 = 00000004, expected 0000000b
+ERROR $7 = 00000003, expected 00000007
+
+$ Ex8-2  PCEn = PCWrite only (Branch ignored)
+ 32 S1   00000024 10800001 | 00000024 00000004 00000028 z0 | pcen0 pcnext 00000028 | rw0 $0  00000024 | mw0
+ 33 S8   00000024 10800001 | 00000000 00000000 00000000 z1 | pcen0 pcnext 00000028 | rw0 $0  00000028 | mw0
+ 34 S0   00000024 10800001 | 00000024 00000004 00000028 z0 | pcen1 pcnext 00000028 | rw0 $0  00000000 | mw0
+ 35 S1   00000028 20050000 | 00000028 00000000 00000028 z0 | pcen0 pcnext 00000028 | rw0 $5  00000028 | mw0
+ 36 S9   00000028 20050000 | 00000000 00000000 00000000 z1 | pcen0 pcnext 00000000 | rw0 $5  00000028 | mw0
+ERROR $2 = fffffffc, expected 00000007
+ERROR $5 = 00000000, expected 0000000b
+ERROR $7 = fffffffc, expected 00000007
+ERROR mem[84] = fffffffc
+
+$ Ex9-1  maindec bug: MEMADR: nextstate = MEMRD
+lw  : 5 cycles checked
+ERROR sw: cycle 3 state S3 expected S5
+sw  : 4 cycles checked
+ERROR R: cycle 0 state S4 expected S0
+maindec FSM: 16 errors -> FAIL
+
+$ Ex9-2  one-hot maindec (12 flip-flops) -> tb_maindec, tb_controller, tb_top
+maindec FSM: 0 errors -> PASS
+controller: 0 errors -> PASS
+16 instructions, 62 cycles, CPI = 3.875
+0 errors -> PASS: all instructions work
+
+$ Ex10-2/3  new program myprog.asm (loop) -> asm.py -> tb_top +cov
+8 words, 21 instructions executed, 76 cycles, CPI = 3.619
+21 instructions, 76 cycles, CPI = 3.619
+FSM coverage: state visits S0..S11:
+ S0:22 S1:21 S2:2 S3:1 S4:1 S5:1 S6:4 S7:4 S8:5 S9:6 S10:6 S11:4
+states covered 12/12, transitions covered 17/17
+0 errors -> PASS: all instructions work
+
+extras done

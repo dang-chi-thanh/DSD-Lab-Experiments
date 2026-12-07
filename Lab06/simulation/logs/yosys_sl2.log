@@ -1,0 +1,14 @@
+[2026-12-07 02:28:14 UTC] yosys run.ys -q     (run.ys: read_verilog design.sv; synth -top sl2; tee -o /dev/stdout stat)
+
+3. Printing statistics.
+
+=== sl2 ===
+
+   Number of wires:                  2
+   Number of wire bits:             64
+   Number of public wires:           2
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  0
