@@ -30,7 +30,7 @@ Digital System Design Laboratory Experiments
 | [Lab03](Lab03) | Finite State Machines, Controller-Datapath Design and Memories (ROM, RAM) in FPGA using Verilog and VHDL | Completed |
 | [Lab04](Lab04) | Basic Building Blocks of the Single-Cycle Microprocessor using Verilog | Completed |
 | [Lab05](Lab05) | Single-Cycle MIPS Microprocessor Design using Verilog | Completed |
-| [Lab06](Lab06) | Design of a Multicycle MIPS Microprocessor on an FPGA Kit | In Progress |
+| [Lab06](Lab06) | Design of a Multicycle MIPS Microprocessor on an FPGA Kit | Completed |
 | [Lab07](Lab07) | To be announced | Not Started |
 | [Lab08](Lab08) | To be announced | Not Started |
 
@@ -59,7 +59,7 @@ DSD-Lab-Experiments/
 | Lab03 | ✔ | ✔ (0 errors → PASS) | ✔ | ✔ | ✔ |
 | Lab04 | ✔ | ✔ (12 testbenches, all PASS) | ✔ | ✔ | ✔ |
 | Lab05 | ✔ | ✔ (all PASS, incl. `memfile` and `fib`) | ✔ | ✔ | ✔ |
-| Lab06 | in progress | | | | |
+| Lab06 | ✔ | ✔ (all PASS, incl. `tb_top +cov` and Ex 12 `jal`) | ✔ | ✔ | ✔ |
 | Lab07 | | | | | |
 | Lab08 | | | | | |
 
