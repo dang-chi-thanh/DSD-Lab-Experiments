@@ -1,0 +1,35 @@
+Verilator v5.044 (EDA Playground), lint.sh = the lint command of run_lab.sh 12 applied to the code-pack top levels and to my DE2 top levels
+=== pass 1: options of run_lab.sh 12 (warning lines only)
+Verilator 5.044 2026-01-01 rev v5.044
+$ original top levels of the code pack (run_lab.sh 12)
+%Warning-PROCASSINIT: cpu_board.v:19:22: Procedural assignment to declaration with initial value: 'div'
+%Warning-PROCASSINIT: debounce.v:5:33: Procedural assignment to declaration with initial value: 'q'
+%Warning-PROCASSINIT: debounce.v:6:22: Procedural assignment to declaration with initial value: 'sync'
+%Warning-PROCASSINIT: debounce.v:7:22: Procedural assignment to declaration with initial value: 'cnt'
+%Error: Exiting due to 4 warning(s)
+%Warning-PROCASSINIT: top_basys3.v:22:25: Procedural assignment to declaration with initial value: 'refresh'
+%Warning-PROCASSINIT: cpu_board.v:19:22: Procedural assignment to declaration with initial value: 'div'
+%Warning-PROCASSINIT: debounce.v:5:33: Procedural assignment to declaration with initial value: 'q'
+%Warning-PROCASSINIT: debounce.v:6:22: Procedural assignment to declaration with initial value: 'sync'
+%Warning-PROCASSINIT: debounce.v:7:22: Procedural assignment to declaration with initial value: 'cnt'
+%Error: Exiting due to 5 warning(s)
+$ my DE2 top levels (same options, files of quartus_cpu/lab7_cpu.qsf and quartus_lab/lab7_lab.qsf)
+%Warning-PROCASSINIT: cpu_board.v:19:22: Procedural assignment to declaration with initial value: 'div'
+%Warning-PROCASSINIT: cpu_board.v:33:16: Procedural assignment to declaration with initial value: 'step_n'
+%Warning-PROCASSINIT: cpu_board.v:33:30: Procedural assignment to declaration with initial value: 'div_n'
+%Warning-PROCASSINIT: ../fpga/debounce.v:5:33: Procedural assignment to declaration with initial value: 'q'
+%Warning-PROCASSINIT: ../fpga/debounce.v:6:22: Procedural assignment to declaration with initial value: 'sync'
+%Warning-PROCASSINIT: ../fpga/debounce.v:7:22: Procedural assignment to declaration with initial value: 'cnt'
+%Error: Exiting due to 6 warning(s)
+%Warning-PROCASSINIT: ../fpga/debounce.v:5:33: Procedural assignment to declaration with initial value: 'q'
+%Warning-PROCASSINIT: ../fpga/debounce.v:6:22: Procedural assignment to declaration with initial value: 'sync'
+%Warning-PROCASSINIT: ../fpga/debounce.v:7:22: Procedural assignment to declaration with initial value: 'cnt'
+%Error: Exiting due to 3 warning(s)
+
+=== pass 2: the same + -Wno-PROCASSINIT (warning class of newer Verilator; initial values of FPGA registers are intended)
+$ original top levels of the code pack (run_lab.sh 12)
+lint top_de10lite: no warnings
+lint top_basys3: no warnings
+$ my DE2 top levels (same options, files of quartus_cpu/lab7_cpu.qsf and quartus_lab/lab7_lab.qsf)
+lint top_de2: no warnings
+lint top_de2_lab: no warnings

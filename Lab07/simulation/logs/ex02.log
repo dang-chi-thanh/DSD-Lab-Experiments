@@ -1,0 +1,22 @@
+$ ./run_lab.sh 2
+s=00 mux3.y=11111111 (expected 11111111) mux2(s=0).y=11111111
+s=01 mux3.y=22222222 (expected 22222222) mux2(s=1).y=22222222
+s=10 mux3.y=33333333 (expected 33333333) mux2(s=0).y=11111111
+s=11 mux3.y=33333333 (expected 33333333) mux2(s=1).y=22222222
+PASS tb_mux
+ok   beq $5,$7,end (0x18)    SignImm=0000000a PCBranch=00000044
+ok   beq $4,$0,around (0x20) SignImm=00000001 PCBranch=00000028
+ok   backward offset -2      SignImm=fffffffe PCBranch=00000028
+ok   most negative offset    SignImm=ffff8000 PCBranch=00000000
+ok   eqcmp 11 == 3 -> 0
+ok   eqcmp 7 == 7 -> 1
+PASS tb_misc
+
+$ step 4: signext replaced by zero extension (ext/mut/signext_zero.v)
+ok   beq $5,$7,end (0x18)    SignImm=0000000a PCBranch=00000044
+ok   beq $4,$0,around (0x20) SignImm=00000001 PCBranch=00000028
+FAIL backward offset -2: target=00040028 expected 00000028
+FAIL most negative offset: target=00040000 expected 00000000
+ok   eqcmp 11 == 3 -> 0
+ok   eqcmp 7 == 7 -> 1
+FAIL tb_misc: 2 errors

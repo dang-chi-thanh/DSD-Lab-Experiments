@@ -1,0 +1,43 @@
+$ Exercise 3: bne - unit test of ext_bne/maindec.v and ext_bne/controller.v
+beq: controls=0001000 aluop=01 bne=0
+bne: controls=0001000 aluop=01 bne=1
+beq  EqualD=0 -> PCSrcD=0
+beq  EqualD=1 -> PCSrcD=1
+bne  EqualD=0 -> PCSrcD=1
+bne  EqualD=1 -> PCSrcD=0
+PASS tb_bne
+
+$ regression on the processor with bne (golden model: mipsgold.py --ext)
+  mipstest     instructions=17 cycles=25 stalls=2 flushes=2 CPI(incl. fill)=1.471 PASS sim/mipstest : 13 writes/stores checked
+  forward      instructions=20000 cycles=20004 stalls=0 flushes=0 CPI(incl. fill)=1.000 PASS sim/forward : 13 writes/stores checked
+  loaduse      instructions=20000 cycles=20008 stalls=4 flushes=0 CPI(incl. fill)=1.000 PASS sim/loaduse : 18 writes/stores checked
+  t1_forward   instructions=16 cycles=20 stalls=0 flushes=0 CPI(incl. fill)=1.250 PASS sim/t1_forward : 14 writes/stores checked
+  t2_lwstall   instructions=20 cycles=30 stalls=5 flushes=1 CPI(incl. fill)=1.500 PASS sim/t2_lwstall : 18 writes/stores checked
+  t3_branch    instructions=34 cycles=49 stalls=2 flushes=9 CPI(incl. fill)=1.441 PASS sim/t3_branch : 19 writes/stores checked
+  t4_program   instructions=72 cycles=99 stalls=12 flushes=11 CPI(incl. fill)=1.375 PASS sim/t4_program : 52 writes/stores checked
+  t5_mine      instructions=10 cycles=16 stalls=1 flushes=1 CPI(incl. fill)=1.600 PASS sim/t5_mine : 7 writes/stores checked
+  sum10        instructions=45 cycles=69 stalls=10 flushes=10 CPI(incl. fill)=1.533 PASS sim/sum10 : 25 writes/stores checked
+  t6_bne       instructions=20 cycles=34 stalls=6 flushes=4 CPI(incl. fill)=1.700 PASS sim/t6_bne : 12 writes/stores checked
+
+$ t6_bne trace
+00  20010005  addi $1,$0,5     W@5
+04  20020005  addi $2,$0,5     W@6
+08  20030007  addi $3,$0,7     W@7
+0C  1422000e  bne $1,$2,+14    W@8
+10  20040001  addi $4,$0,1     W@9
+14  14230001  bne $1,$3,+1     W@10
+1C  2065fffe  addi $5,$3,-2    W@12  (+1)
+20  14a1000b  bne $5,$1,+11    W@14  (+1)
+24  ac050028  sw $5,40($0)     W@15
+28  8c060028  lw $6,40($0)     W@16
+2C  14c30001  bne $6,$3,+1     W@19  (+2)
+34  20070003  addi $7,$0,3     W@21  (+1)
+38  20e7ffff  addi $7,$7,-1    W@22
+3C  14e0fffe  bne $7,$0,-2     W@24  (+1)
+38  20e7ffff  addi $7,$7,-1    W@26  (+1)
+3C  14e0fffe  bne $7,$0,-2     W@28  (+1)
+38  20e7ffff  addi $7,$7,-1    W@30  (+1)
+3C  14e0fffe  bne $7,$0,-2     W@32  (+1)
+40  ac04002c  sw $4,44($0)     W@33
+44  08000011  j 0x44           W@34
+PASS sim/t6_bne : 12 writes/stores checked

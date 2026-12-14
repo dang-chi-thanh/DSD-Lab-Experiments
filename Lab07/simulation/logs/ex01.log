@@ -1,0 +1,38 @@
+$ ./run_lab.sh 1
+WARNING: src/imem.v:9: $readmemh(memfile.dat): Not enough words in the file for the requested range [0:63].
+ok   reset    : r=00 en=00 rc=00 enrc=00
+ok   load     : r=aa en=aa rc=aa enrc=aa
+ok   stall    : r=55 en=aa rc=55 enrc=aa
+ok   flush    : r=77 en=77 rc=00 enrc=00
+ok   load     : r=3c en=3c rc=3c enrc=3c
+ok   stall+clr: r=99 en=3c rc=00 enrc=3c
+ok   async rst: r=00 en=00 rc=00 enrc=00
+PASS tb_flops
+--- waveform (VCD) logs/tb_flops.vcd
+# logs/tb_flops.vcd  timescale 1ps  window 0..100000
+# time | clk | reset | en | clear | d | q_r | q_en | q_rc | q_enc
+       0 | 0 | 1 | 1 | 0 | aa | 00 | 00 | 00 | 00
+    5000 | 1 | 1 | 1 | 0 | aa | 00 | 00 | 00 | 00
+   10000 | 0 | 1 | 1 | 0 | aa | 00 | 00 | 00 | 00
+   12000 | 0 | 0 | 1 | 0 | aa | 00 | 00 | 00 | 00
+   15000 | 1 | 0 | 1 | 0 | aa | aa | aa | aa | aa
+   20000 | 0 | 0 | 0 | 0 | 55 | aa | aa | aa | aa
+   25000 | 1 | 0 | 0 | 0 | 55 | 55 | aa | 55 | aa
+   30000 | 0 | 0 | 1 | 1 | 77 | 55 | aa | 55 | aa
+   35000 | 1 | 0 | 1 | 1 | 77 | 77 | 77 | 00 | 00
+   40000 | 0 | 0 | 1 | 0 | 3c | 77 | 77 | 00 | 00
+   45000 | 1 | 0 | 1 | 0 | 3c | 3c | 3c | 3c | 3c
+   50000 | 0 | 0 | 0 | 1 | 99 | 3c | 3c | 3c | 3c
+   55000 | 1 | 0 | 0 | 1 | 99 | 99 | 3c | 00 | 3c
+   60000 | 0 | 0 | 1 | 0 | 99 | 99 | 3c | 00 | 3c
+   61000 | 0 | 1 | 1 | 0 | 99 | 00 | 00 | 00 | 00
+
+$ step 5: flopenrc with clear tested before en (ext/mut/flopenrc_clrfirst.v)
+ok   reset    : r=00 en=00 rc=00 enrc=00
+ok   load     : r=aa en=aa rc=aa enrc=aa
+ok   stall    : r=55 en=aa rc=55 enrc=aa
+ok   flush    : r=77 en=77 rc=00 enrc=00
+ok   load     : r=3c en=3c rc=3c enrc=3c
+FAIL stall+clr: r=99 en=3c rc=00 enrc=00  expected 99 3c 00 3c
+ok   async rst: r=00 en=00 rc=00 enrc=00
+FAIL tb_flops: 1 errors

@@ -1,0 +1,39 @@
+$ ./run_lab.sh 3
+add 2 + 3 = 5
+sub 5 - 5 = 0  zero = 1
+slt -10 < 2 = 1
+slt 0x7FFFFFFF < 0x80000000 = 0  (overflow case)
+slt 0x80000000 < 0x7FFFFFFF = 1  (overflow case)
+and = 00f000f0
+or  = fff0fff0
+2007 vectors checked
+PASS tb_alu
+ok   $0 reads 00000000 after writing to it (hard-wired zero)
+t=363000 first half : rd1($9)=09090909 (old value)
+t=366000 second half: rd1($9)=cafef00d (new value, same cycle)
+PASS tb_regfile
+--- waveform (VCD) logs/tb_regfile.vcd
+# logs/tb_regfile.vcd  timescale 1ps  window 350000..372000
+# time | clk | we3 | a1 | a3 | wd3 | rd1
+  350000 | 1 | 0 | 1e | 1f | 1f1f1f1f | 1e1e1e1e
+  351000 | 1 | 0 | 1f | 1f | 1f1f1f1f | 1f1f1f1f
+  355000 | 0 | 0 | 1f | 1f | 1f1f1f1f | 1f1f1f1f
+  360000 | 1 | 0 | 1f | 1f | 1f1f1f1f | 1f1f1f1f
+  361000 | 1 | 1 | 09 | 09 | cafef00d | 09090909
+  365000 | 0 | 1 | 09 | 09 | cafef00d | cafef00d
+  366000 | 0 | 0 | 09 | 09 | cafef00d | cafef00d
+
+$ step 5: slt without the overflow correction (ext/mut/alu_noovf.v)
+add 2 + 3 = 5
+sub 5 - 5 = 0  zero = 1
+slt -10 < 2 = 1
+FAIL f=111 a=7fffffff b=80000000 y=00000001 expected 00000000
+slt 0x7FFFFFFF < 0x80000000 = 1  (overflow case)
+FAIL f=111 a=80000000 b=7fffffff y=00000000 expected 00000001
+slt 0x80000000 < 0x7FFFFFFF = 0  (overflow case)
+and = 00f000f0
+or  = fff0fff0
+ ... 67 FAIL lines, by operation:
+     67 f=111
+2007 vectors checked
+FAIL tb_alu: 67 errors
