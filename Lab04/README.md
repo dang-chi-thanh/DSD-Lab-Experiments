@@ -65,7 +65,7 @@ All 12 testbenches **PASS** ([run_all.out](simulation/run_all.out)): flopr/flope
 
 | Exp | Logic elements | Registers | Fmax / delay |
 |---|---|---|---|
-| 1 | – | 21 | – |
+| 1 | 34 | 21 | – |
 | 2 | 63 | 0 | combinational |
 | 3 | 113 | 45 | – |
 | 4 | 104 | 0 (ROM in logic) | – |
@@ -76,7 +76,7 @@ All 12 testbenches **PASS** ([run_all.out](simulation/run_all.out)): flopr/flope
 | 9 | 689 | 515 | 301.3 MHz |
 | 10 | 2317 | 1030 | 75.08 MHz |
 
-Experiments 1–4 and 6–10 were tested on the DE2 (photos below); Experiment 5 has no board photo and was verified in simulation.
+All ten experiments were tested on the DE2 (photos below).
 
 | PC register | Adder | PC + 4 |
 |---|---|---|
@@ -85,6 +85,8 @@ Experiments 1–4 and 6–10 were tested on the DE2 (photos below); Experiment 5
 | ![T9](evidence/p_t9.jpg) | ![T13](evidence/p_t13.jpg) | ![T14](evidence/p_t14.jpg) |
 | **ALU** | **Data memory** | **R-type datapath** |
 | ![T16](evidence/p_t16.jpg) | ![T17](evidence/p_t17.jpg) | ![T18](evidence/p_t18.jpg) |
+
+![Instruction fetch (Exp. 5, Table 11): steps 1-5 and the wrap-around to pc = 0x100](evidence/p_t11.jpg)
 
 ![Flow Summary Exp 7 and 9](evidence/flow_e7_e9.png)
 
