@@ -1,0 +1,52 @@
+=== Lab 1-6: unit tests of the building blocks ===
+  PASS tb_flops
+  PASS tb_mux
+  PASS tb_extend
+  PASS tb_alu
+  PASS tb_regfile
+  PASS tb_mem
+  PASS tb_decoders
+  PASS tb_controller
+  PASS tb_hazard
+=== test programs: assemble + golden model ===
+  sim/riscvtest: 19 instructions, 28 cycles, 1 stalls, 4 flushed, 16 events
+  sim/riscvtest_nops: 41 instructions, 49 cycles, 0 stalls, 4 flushed, 16 events
+  sim/riscvtest_fwd: 20 instructions, 28 cycles, 0 stalls, 4 flushed, 16 events
+  sim/riscvtest_br: 19 instructions, 28 cycles, 1 stalls, 4 flushed, 16 events
+  sim/t1_forward: 16 instructions, 20 cycles, 0 stalls, 0 flushed, 14 events
+  sim/t2_lwstall: 22 instructions, 31 cycles, 5 stalls, 0 flushed, 19 events
+  sim/t3_branch: 31 instructions, 52 cycles, 1 stalls, 16 flushed, 18 events
+  assembler output = tests/riscvtest.txt (21 words)
+  expected values written to sim/step1 ... sim/step5
+=== Lab 7-11: steps 1-5 (partial pipelines) ===
+  PASS tb_step1
+  PASS tb_step2
+  PASS tb_step3
+  PASS tb_step4
+  PASS tb_step5
+=== Lab 12-15: steps 6-9, every core with every program ===
+  program          step6    step7    step8    step9(top)
+  riscvtest_nops   PASS     PASS     PASS     PASS    
+  riscvtest_fwd    fail     PASS     PASS     PASS    
+  t1_forward       fail     PASS     PASS     PASS    
+  riscvtest_br     fail     fail     PASS     PASS    
+  t2_lwstall       fail     fail     PASS     PASS    
+  riscvtest        fail     fail     fail     PASS    
+  t3_branch        fail     fail     fail     PASS    
+  PASS sim/riscvtest : 16 events checked, last one in cycle 26
+  PASS sim/t1_forward : 14 events checked, last one in cycle 18
+  PASS sim/t2_lwstall : 19 events checked, last one in cycle 29
+  PASS sim/t3_branch : 18 events checked, last one in cycle 50
+  textbook testbench: Simulation succeeded  (cycle 25)
+=== Lab 17: FPGA wrapper ===
+  PASS tb_board
+  PASS tb_demos
+=== DE2 port (my files): same board testbench + lint of both top levels ===
+  DE2 cpu_board: PASS tb_board
+  top_de2_lab compiles
+  top_de2 compiles
+=== summary (without Lab 16 and Lab 18): 20 PASS, 0 FAIL ===
+--- de2_lint.log (iverilog -Wall warnings) ---
+=== Lab 16: constrained-random tests and mutation analysis ===
+  random: 200 PASS, 0 FAIL  | 11294 instructions, 13364 cycles, 206 stalls, 1064 flush bubbles, avg CPI 1.112
+  killed by unit tests: 15 of 18    killed by system tests: 16 of 18

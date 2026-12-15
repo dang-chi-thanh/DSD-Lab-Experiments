@@ -1,0 +1,33 @@
+--- Lab 1 demo: d = SW5..0, en = SW8, clear = SW9, one STEP press per line ---
+en=1 clr=0 d=03 : flopenrc=03 floprc=03
+en=0 clr=0 d=05 : flopenrc=03 floprc=05  (stall)
+en=0 clr=1 d=07 : flopenrc=00 floprc=00  (clear has priority)
+--- Lab 2 demo: SW5..2 = instruction, SW1..0 = ImmSrc ---
+addi x7,x3,-9  ImmSrc=00 -> fff7
+sw x7,84(x3)   ImmSrc=01 -> 0054
+beq x2,x2,-4   ImmSrc=10 -> fffc
+jal x3,+8      ImmSrc=11 -> 0008
+beq x2,x2,-4   ImmSrc=00 -> ffe2  (wrong format chosen)
+--- Lab 3 demo: a = SW2..0, b = SW5..3, ALUControl = SW8..6 ---
+ 3 +  2 = 0005 zero=0
+ 3 -  3 = 0000 zero=1
+ 1 -  3 = fffe zero=0
+-4 <  1 = 0001 zero=0 (slt)
+ 3 & -2 = 0002 zero=0
+--- Lab 5 demo: SW3..0 = instruction; LED9..1 = RegW ImmSrc ALUSrc MemW ResSrc Br J ---
+instr  0 : LED9..1 = 100100100  ALUControl = 000
+instr  1 : LED9..1 = 001110000  ALUControl = 000
+instr  2 : LED9..1 = 100000000  ALUControl = 000
+instr  3 : LED9..1 = 100000000  ALUControl = 001
+instr  4 : LED9..1 = 100000000  ALUControl = 010
+instr  5 : LED9..1 = 100000000  ALUControl = 011
+instr  6 : LED9..1 = 100000000  ALUControl = 101
+instr  7 : LED9..1 = 010000010  ALUControl = 001
+instr  8 : LED9..1 = 100100000  ALUControl = 000
+instr  9 : LED9..1 = 100100000  ALUControl = 010
+instr 10 : LED9..1 = 100100000  ALUControl = 011
+instr 11 : LED9..1 = 100100000  ALUControl = 101
+instr 12 : LED9..1 = 111001001  ALUControl = 000
+instr 13 : LED9..1 = 000000000  ALUControl = 000
+PASS tb_demos
+tb/tb_demos.v:42: $finish called at 57000 (1ps)

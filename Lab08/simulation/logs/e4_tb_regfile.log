@@ -1,0 +1,26 @@
+VCD info: dumpfile logs/tb_regfile.vcd opened for output.
+ok    x0 reads 0 after a write to it (hard-wired) 00000000
+ok    rd1 = x5                                    05050505
+ok     rd2 = x31 (both ports read simultaneously) 1f1f1f1f
+     t=338000 first half : rd1(x9)
+ok   first half  (before falling edge), old value 09090909
+     t=342000 second half: rd1(x9)
+FAIL second half (after falling edge), new value  09090909 expected cafef00d
+FAIL x2
+FAIL x4
+FAIL x6
+FAIL x8
+FAIL x10
+FAIL x12
+FAIL x14
+FAIL x16
+FAIL x18
+FAIL x20
+FAIL x22
+FAIL x24
+FAIL x26
+FAIL x28
+FAIL x30
+     all 31 registers read back
+FAIL tb_regfile: 16 errors
+/home/runner/w/tb/tb_regfile.v:45: $finish called at 376000 (1ps)

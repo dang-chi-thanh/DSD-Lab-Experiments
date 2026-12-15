@@ -1,0 +1,6 @@
+QUARTUS_VERSION = "9.0"
+DATE = "12:00:00  December 15, 2026"
+
+# Revisions
+
+PROJECT_REVISION = "lab8_cpu"

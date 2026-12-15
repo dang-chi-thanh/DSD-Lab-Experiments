@@ -1,0 +1,17 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:34: $readmemh(sim/t2_lwstall/prog.hex): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:36: $readmemh(sim/t2_lwstall/expected.tv): Not enough words in the file for the requested range [0:1023].
+ERROR cycle 6: got   M[x] <- xxxxxxxx
+                 expected M[40] <- 00000007 in cycle 6
+ERROR cycle 8: got   M[44] <- xxxxxxxx
+                 expected M[44] <- 00000009 in cycle 8
+ERROR cycle 11: got   x4 <- xxxxxxxx
+                 expected x4 <- 00000007 in cycle 11
+ERROR cycle 12: got   x5 <- xxxxxxxx
+                 expected x5 <- 0000000e in cycle 13
+ERROR cycle 13: got   x6 <- xxxxxxxx
+                 expected x6 <- 00000009 in cycle 14
+ERROR cycle 14: got   x7 <- xxxxxxxx
+                 expected x7 <- fffffffe in cycle 16
+FAIL sim/t2_lwstall : 6 errors, 7 of 13 writes and 3 of 6 stores seen
+tb/tb_top.v:89: $finish called at 150000 (1ps)

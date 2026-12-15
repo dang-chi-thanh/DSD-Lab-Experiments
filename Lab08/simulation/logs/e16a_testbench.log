@@ -1,0 +1,4 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile logs/riscvtest.vcd opened for output.
+TIMEOUT
+/home/runner/w/tb/testbench.v:29: $finish called at 2000000 (1ps)

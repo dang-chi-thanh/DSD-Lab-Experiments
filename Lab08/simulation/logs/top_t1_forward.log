@@ -1,0 +1,5 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:34: $readmemh(sim/t1_forward/prog.hex): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:36: $readmemh(sim/t1_forward/expected.tv): Not enough words in the file for the requested range [0:1023].
+PASS sim/t1_forward : 14 events checked, last one in cycle 18
+tb/tb_top.v:89: $finish called at 220000 (1ps)

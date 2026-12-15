@@ -1,0 +1,14 @@
+VCD info: dumpfile logs/tb_alu.vcd opened for output.
+ok    add 2+3             ALUControl=000 a=00000002 b=00000003  result=00000005 zero=0
+ok    add -1+1            ALUControl=000 a=ffffffff b=00000001  result=00000000 zero=1
+ok    sub 5-5 (beq taken) ALUControl=001 a=00000005 b=00000005  result=00000000 zero=1
+ok    sub 3-5             ALUControl=001 a=00000003 b=00000005  result=fffffffe zero=0
+ok    and 12&7            ALUControl=010 a=0000000c b=00000007  result=00000004 zero=0
+ok    or  3|5             ALUControl=011 a=00000003 b=00000005  result=00000007 zero=0
+ok    slt -10<2           ALUControl=101 a=fffffff6 b=00000002  result=00000001 zero=0
+ok    slt 12<7            ALUControl=101 a=0000000c b=00000007  result=00000000 zero=1
+ok    slt max<min (ovf)   ALUControl=101 a=7fffffff b=80000000  result=00000000 zero=1
+ok    slt min<max (ovf)   ALUControl=101 a=80000000 b=7fffffff  result=00000001 zero=0
+     2010 vectors checked (10 directed + 2000 random)
+PASS tb_alu
+tb/tb_alu.v:63: $finish called at 2010000 (1ps)

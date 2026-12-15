@@ -1,0 +1,45 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:34: $readmemh(sim/riscvtest/prog.hex): Not enough words in the file for the requested range [0:63].
+WARNING: tb/tb_top.v:36: $readmemh(sim/riscvtest/expected.tv): Not enough words in the file for the requested range [0:1023].
+cyc | F:PC | D:PC instr    | E:PC | M:PC | W:PC | FAE FBE StF StD FlD FlE | event
+  1 | 0000 | ---- -------- | ---- | ---- | ---- |  00  00   0   0   0   0  | 
+  2 | 0004 | 0000 00500113 | ---- | ---- | ---- |  00  00   0   0   0   0  | 
+  3 | 0008 | 0004 00c00193 | 0000 | ---- | ---- |  00  00   0   0   0   0  | 
+  4 | 000c | 0008 ff718393 | 0004 | 0000 | ---- |  00  00   0   0   0   0  | 
+  5 | 0010 | 000c 0023e233 | 0008 | 0004 | 0000 |  00  00   0   0   0   0  | x2<-5 
+  6 | 0014 | 0010 0041f2b3 | 000c | 0008 | 0004 |  00  00   0   0   0   0  | x3<-c 
+  7 | 0018 | 0014 004282b3 | 0010 | 000c | 0008 |  00  00   0   0   0   0  | x7<-xxxxxxxx 
+ERROR cycle 7: got   x7 <- xxxxxxxx
+                 expected x7 <- 00000003 in cycle 7
+  8 | 001c | 0018 02728863 | 0014 | 0010 | 000c |  00  00   0   0   0   0  | x4<-xxxxxxxX 
+ERROR cycle 8: got   x4 <- xxxxxxxX
+                 expected x4 <- 00000007 in cycle 8
+  9 | 0020 | 001c 0041a233 | 0018 | 0014 | 0010 |  00  00   0   0   0   0  | x5<-X 
+ERROR cycle 9: got   x5 <- 0000000X
+                 expected x5 <- 00000004 in cycle 9
+ 10 | 00XX | 0020 00020463 | 001c | 0018 | 0014 |  00  00   0   0   0   0  | x5<-xxxxxxxx 
+ERROR cycle 10: got   x5 <- xxxxxxxx
+                 expected x5 <- 0000000b in cycle 10
+ 11 | xxxx | 00XX xxxxxxxx | 0020 | 001c | 0018 |  00  00   0   0   0   0  | 
+ 12 | xxxx | xxxx xxxxxxxx | 00XX | 0020 | 001c |  00  00   0   0   0   0  | x4<-X 
+ERROR cycle 12: got   x4 <- 0000000X
+                 expected x4 <- 00000000 in cycle 12
+ 13 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | 0020 |  00  00   0   0   0   0  | 
+ 14 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 15 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 16 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 17 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 18 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 19 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 20 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 21 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 22 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 23 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 24 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 25 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 26 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 27 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 28 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+ 29 | xxxx | xxxx xxxxxxxx | xxxx | xxxx | xxxx |  00  00   0   0   0   0  | 
+FAIL sim/riscvtest : 5 errors, 7 of 14 writes and 0 of 2 stores seen
+tb/tb_top.v:89: $finish called at 300000 (1ps)

@@ -1,0 +1,9 @@
+riscvtest        PASS sim/riscvtest : 16 events checked, last one in cycle 26
+riscvtest_nops   PASS sim/riscvtest_nops : 16 events checked, last one in cycle 47
+riscvtest_fwd    PASS sim/riscvtest_fwd : 16 events checked, last one in cycle 26
+riscvtest_br     PASS sim/riscvtest_br : 16 events checked, last one in cycle 26
+t1_forward       PASS sim/t1_forward : 14 events checked, last one in cycle 18
+t2_lwstall       ERROR cycle 15: got   x7 <- ffffffdb
+ERROR cycle 16: got   x8 <- 00000007
+t3_branch        PASS sim/t3_branch : 18 events checked, last one in cycle 50
+random programs failing: 85 of 200: r001 r004 r005 r006 r007 r008 r013 r014 r016 r018 r020 r023 r025 r026 r031 r032 r033 r034 r037 r038 r041 r043 r044 r052 r053 r056 r058 r059 r061 r064 r066 r069 r072 r074 r075 r078 r079 r085 r087 r093 r094 r095 r098 r099 r101 r102 r106 r112 r113 r115 r116 r119 r120 r124 r125 r128 r130 r131 r132 r134 r135 r137 r138 r141 r144 r145 r146 r151 r154 r160 r161 r166 r170 r171 r172 r178 r181 r182 r184 r187 r188 r190 r195 r197 r199

@@ -1,0 +1,8 @@
+riscvtest        PASS sim/riscvtest : 16 events checked, last one in cycle 26
+riscvtest_nops   PASS sim/riscvtest_nops : 16 events checked, last one in cycle 47
+riscvtest_fwd    PASS sim/riscvtest_fwd : 16 events checked, last one in cycle 26
+riscvtest_br     PASS sim/riscvtest_br : 16 events checked, last one in cycle 26
+t1_forward       PASS sim/t1_forward : 14 events checked, last one in cycle 18
+t2_lwstall       PASS sim/t2_lwstall : 19 events checked, last one in cycle 29
+t3_branch        PASS sim/t3_branch : 18 events checked, last one in cycle 50
+random programs failing: 0 of 200

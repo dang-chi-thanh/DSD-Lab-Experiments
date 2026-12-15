@@ -1,0 +1,20 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile logs/tb_step1.vcd opened for output.
+cyc | PCF      InstrF   PCPlus4F | PCSrcE PCTargetE | check
+  1 | 00000000 00500113 00000004 |   0    00000000  | ok
+  2 | 00000004 00c00193 00000008 |   0    00000000  | ok
+  3 | 00000008 ff718393 0000000c |   0    00000000  | ok
+  4 | 0000000c 0023e233 00000010 |   0    00000000  | ok
+  5 | 00000010 0041f2b3 00000014 |   0    00000000  | ok
+  6 | 00000014 004282b3 00000018 |   0    00000000  | ok
+  7 | 00000018 02728863 0000001c |   0    00000000  | ok
+  8 | 0000001c 0041a233 00000020 |   0    00000000  | ok
+  9 | 00000020 00020463 00000024 |   0    00000000  | ok
+ 10 | 00000024 00000293 00000028 |   0    00000000  | ok
+ 11 | 00000028 0023a233 0000002c |   0    00000000  | ok
+ 12 | 0000002c 005203b3 00000030 |   0    00000000  | ok
+ 13 | 00000030 402383b3 00000034 |   1    00000010  | redirect requested
+ 14 | 00000010 0041f2b3 00000014 |   0    00000010  | ok (PC = target)
+ 15 | 00000014 004282b3 00000018 |   0    00000010  | ok (sequential again)
+PASS tb_step1
+tb/tb_step1.v:40: $finish called at 161000 (1ps)

@@ -1,0 +1,31 @@
+Type           : Clock Setup: 'CLOCK_50'
+Slack          : 2.167 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : 63.83 MHz ( period = 15.666 ns )
+From           : ...|controller:c|flopr:controlregW|q[0]
+To             : ...|datapath_dbg:dp|regfile_dbg:rf|regs[24][28]
+From Clock     : CLOCK_50
+To Clock       : CLOCK_50
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SW[9]'
+Slack          : 2.290 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : 64.85 MHz ( period = 15.420 ns )
+From           : ...|controller:c|flopr:controlregW|q[0]
+To             : ...|datapath_dbg:dp|regfile_dbg:rf|regs[24][28]
+From Clock     : SW[9]
+To Clock       : SW[9]
+Failed Paths   : 0
+
+Type           : Clock Hold: 'CLOCK_50'
+Slack          : 0.268 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : N/A
+From           : cpu_board:board|done
+To             : cpu_board:board|done
+From Clock     : CLOCK_50
+To Clock       : CLOCK_50
+Failed Paths   : 0
+
+Total number of failed paths : 0

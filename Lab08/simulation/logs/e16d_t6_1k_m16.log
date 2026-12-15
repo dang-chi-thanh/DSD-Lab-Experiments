@@ -1,0 +1,7 @@
+WARNING: x/e16d/srcm/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:1023].
+WARNING: x/e16d/tb_top1k.v:34: $readmemh(sim/t6_m16/prog.hex): Not enough words in the file for the requested range [0:1023].
+WARNING: x/e16d/tb_top1k.v:36: $readmemh(sim/t6_m16/expected.tv): Not enough words in the file for the requested range [0:1023].
+ERROR cycle 9: got   x1 <- 00000002
+                 expected x2 <- 00000003 in cycle 9
+FAIL sim/t6_m16 : 1 errors, 2 of 2 writes and 0 of 1 stores seen
+x/e16d/tb_top1k.v:89: $finish called at 130000 (1ps)

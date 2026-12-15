@@ -1,0 +1,11 @@
+VCD info: dumpfile logs/tb_regfile.vcd opened for output.
+ok    x0 reads 0 after a write to it (hard-wired) 00000000
+ok    rd1 = x5                                    05050505
+ok     rd2 = x31 (both ports read simultaneously) 1f1f1f1f
+     t=338000 first half : rd1(x9)
+ok   first half  (before falling edge), old value 09090909
+     t=342000 second half: rd1(x9)
+ok   second half (after falling edge), new value  cafef00d
+     all 31 registers read back
+PASS tb_regfile
+tb/tb_regfile.v:45: $finish called at 376000 (1ps)

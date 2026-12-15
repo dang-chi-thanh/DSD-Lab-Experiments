@@ -1,0 +1,12 @@
+ok   no hazard                    FAE=00 FBE=00 StF=0 StD=0 FlD=0 FlE=0
+ok   Rs1E==RdM  -> FAE=10         FAE=10 FBE=00 StF=0 StD=0 FlD=0 FlE=0
+ok   Rs2E==RdW  -> FBE=01         FAE=00 FBE=01 StF=0 StD=0 FlD=0 FlE=0
+ok   RdM==RdW: Memory wins        FAE=10 FBE=10 StF=0 StD=0 FlD=0 FlE=0
+ok   RegWrite=0: no forwarding    FAE=00 FBE=00 StF=0 StD=0 FlD=0 FlE=0
+ok   x0 is never forwarded        FAE=00 FBE=00 StF=0 StD=0 FlD=0 FlE=0
+ok   lw in E, Rs1D==RdE -> stall  FAE=00 FBE=00 StF=1 StD=1 FlD=0 FlE=1
+ok   lw in E, Rs2D==RdE -> stall  FAE=00 FBE=00 StF=1 StD=1 FlD=0 FlE=1
+ok   ALU op in E: no stall        FAE=00 FBE=00 StF=0 StD=0 FlD=0 FlE=0
+ok   branch taken -> flush D, E   FAE=00 FBE=00 StF=0 StD=0 FlD=1 FlE=1
+PASS tb_hazard
+tb/tb_hazard.v:45: $finish called at 10000 (1ps)

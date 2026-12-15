@@ -1,0 +1,13 @@
+VCD info: dumpfile logs/tb_controller.vcd opened for output.
+cyc | Decode           ImmSrcD | Execute ALUCtl ALUSrc RS0 PCSrc | Memory MemW RegW | Writeback RegW ResSrc
+  1 | lw  x2,96(x0)    00      | nop      000     1     0    0   | bubbl   0    0   | bubbl      0     00
+  2 | sw  x7,84(x3)    01      | lw       000     1     1    0   | nop     0    1   | bubbl      0     00
+  3 | sub x7,x7,x2     00      | sw       000     1     0    0   | lw      0    1   | nop        1     00
+  4 | beq x4,x0,+8     10      | sub      001     0     0    0   | sw      1    0   | lw         1     01
+  5 | jal x3,+8        11      | beq      001     0     0    1   | sub     0    1   | sw         0     00
+  6 | nop              00      | jal      000     0     0    1   | beq     0    0   | sub        1     00
+  7 | nop              00      | nop      000     1     0    0   | jal     0    1   | beq        0     00
+  8 | nop              00      | nop      000     1     0    0   | nop     0    1   | jal        1     10
+FlushE=1 while jal in Decode: in Execute PCSrcE=0 ALUSrcE=0 (bubble)
+PASS tb_controller
+tb/tb_controller.v:62: $finish called at 111000 (1ps)

@@ -1,0 +1,13 @@
+VCD info: dumpfile logs/tb_extend.vcd opened for output.
+ok    addi x2,x0,5      (I) instr=00500113 immsrc=00  ImmExt=00000005 (5)
+ok    addi x7,x3,-9     (I) instr=ff718393 immsrc=00  ImmExt=fffffff7 (-9)
+ok    lw x2,96(x0)      (I) instr=06002103 immsrc=00  ImmExt=00000060 (96)
+ok    sw x7,84(x3)      (S) instr=0471aa23 immsrc=01  ImmExt=00000054 (84)
+ok    sw x2,0x20(x3)    (S) instr=0221a023 immsrc=01  ImmExt=00000020 (32)
+ok    beq x5,x7,+48     (B) instr=02728863 immsrc=10  ImmExt=00000030 (48)
+ok    beq x4,x0,+8      (B) instr=00020463 immsrc=10  ImmExt=00000008 (8)
+ok    beq x2,x2,-4      (B) instr=fe210ee3 immsrc=10  ImmExt=fffffffc (-4)
+ok    jal x3,+8         (J) instr=008001ef immsrc=11  ImmExt=00000008 (8)
+ok    jal x1,-8         (J) instr=ff9ff0ef immsrc=11  ImmExt=fffffff8 (-8)
+PASS tb_extend
+tb/tb_extend.v:38: $finish called at 10000 (1ps)

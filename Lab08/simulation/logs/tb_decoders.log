@@ -1,0 +1,17 @@
+ok   lw     RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=01 Br=0 J=0 ALUOp=00 ALUCtl=000
+ok   sw     RegW=0 ImmSrc=01 ALUSrc=1 MemW=1 ResSrc=00 Br=0 J=0 ALUOp=00 ALUCtl=000
+ok   add    RegW=1 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=000
+ok   sub    RegW=1 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=001
+ok   and    RegW=1 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=010
+ok   or     RegW=1 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=011
+ok   slt    RegW=1 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=101
+ok   beq    RegW=0 ImmSrc=10 ALUSrc=0 MemW=0 ResSrc=00 Br=1 J=0 ALUOp=01 ALUCtl=001
+ok   addi   RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=000
+ok   addi*  RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=000
+ok   andi   RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=010
+ok   ori    RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=011
+ok   slti   RegW=1 ImmSrc=00 ALUSrc=1 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=10 ALUCtl=101
+ok   jal    RegW=1 ImmSrc=11 ALUSrc=0 MemW=0 ResSrc=10 Br=0 J=1 ALUOp=00 ALUCtl=000
+ok   bubble RegW=0 ImmSrc=00 ALUSrc=0 MemW=0 ResSrc=00 Br=0 J=0 ALUOp=00 ALUCtl=000
+PASS tb_decoders
+tb/tb_decoders.v:49: $finish called at 15000 (1ps)

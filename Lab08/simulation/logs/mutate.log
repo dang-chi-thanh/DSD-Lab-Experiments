@@ -1,0 +1,20 @@
+     design error                                 unit tests      system tests
+M1   no forwarding from Memory (SrcA)             tb_hazard       riscvtest
+M2   forwarding priority W before M               tb_hazard       t1_forward
+M3   forwarding ignores the x0 check              tb_hazard       t1_forward
+M4   no forwarding on SrcB / WriteData            tb_hazard       riscvtest
+M5   no load-use stall                            tb_hazard       riscvtest
+M6   stall checks only Rs1D                       tb_hazard       t2_lwstall
+M7   FlushD missing                               tb_hazard       riscvtest
+M8   FlushE missing on branch                     tb_hazard       riscvtest
+M9   FlushE missing on stall                      tb_hazard       riscvtest
+M10  StallF missing                               tb_hazard       riscvtest
+M11  Decode register not stalled                  -- alive --     riscvtest
+M12  Execute control register never cleared       tb_controller   t2_lwstall
+M13  branch taken without Zero                    -- alive --     riscvtest
+M14  register file written on the rising edge     tb_regfile      riscvtest
+M15  slt without overflow correction              tb_alu          -- alive --
+M16  B-type immediate bit 11 lost                 tb_extend       -- alive --
+M17  jal writes the ALU result, not PC+4          -- alive --     riscvtest
+M18  sub decoded for I-type (RtypeSub = funct7b5) tb_decoders     riscvtest
+killed by unit tests: 15 of 18    killed by system tests: 16 of 18

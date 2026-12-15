@@ -19,7 +19,7 @@ Digital System Design Laboratory Experiments
 - Implement designs on an FPGA: pin assignment, synthesis, timing analysis (Fmax), programming and testing on the board.
 - Design with a single clock, clock enables, synchronized inputs, FSMs and the controller–datapath structure.
 - Use embedded memories (ROM, RAM) and build the blocks of a processor.
-- Build and verify a complete MIPS microprocessor (single-cycle, multicycle and pipelined) and run programs on the FPGA.
+- Build and verify a complete MIPS microprocessor (single-cycle, multicycle and pipelined) and a pipelined RISC-V processor, and run programs on the FPGA.
 
 ## Laboratory experiments
 
@@ -32,7 +32,7 @@ Digital System Design Laboratory Experiments
 | [Lab05](Lab05) | Single-Cycle MIPS Microprocessor Design using Verilog | Completed |
 | [Lab06](Lab06) | Design of a Multicycle MIPS Microprocessor on an FPGA Kit | Completed |
 | [Lab07](Lab07) | Design of a Pipelined MIPS Processor on an FPGA Kit | Completed |
-| [Lab08](Lab08) | To be announced | Not Started |
+| [Lab08](Lab08) | Design of a Pipelined RISC-V Processor on an FPGA Kit | Completed |
 
 ## Repository structure
 
@@ -61,7 +61,7 @@ DSD-Lab-Experiments/
 | Lab05 | ✔ | ✔ (all PASS, incl. `memfile` and `fib`) | ✔ | ✔ | ✔ |
 | Lab06 | ✔ | ✔ (all PASS, incl. `tb_top +cov` and Ex 12 `jal`) | ✔ | ✔ | ✔ |
 | Lab07 | ✔ | ✔ (all PASS, incl. fault injection F1–F10 and `bne` regression) | ✔ | ✔ | ✔ |
-| Lab08 | | | | | |
+| Lab08 | ✔ | ✔ (all PASS, incl. 200 random programs and mutation analysis) | ✔ | ✔ | ✔ |
 
 ## Notes for the DE2 and Quartus II 9.0
 
@@ -71,7 +71,7 @@ The handouts target the DE2-115 (Cyclone IV E) and TimeQuest. All designs here w
 - `$clog2` is not supported, so counter widths are explicit `localparam`s.
 - `$readmemh` with a parameter as the file name gives error 10853, so file names are written as literals.
 - The Cyclone II has M4K blocks with a synchronous read; memories with an asynchronous read are built from logic elements.
-- Quartus II 9.0 can still turn a register array into an M4K RAM (Auto RAM Replacement), which changes the read timing: the pipelined register file (Lab07) uses `(* ramstyle = "logic" *)` and `AUTO_RAM_RECOGNITION OFF`.
+- Quartus II 9.0 can still turn a register array into an M4K RAM (Auto RAM Replacement), which changes the read timing: the pipelined register files (Lab07, Lab08) use `(* ramstyle = "logic" *)` and `AUTO_RAM_RECOGNITION OFF`.
 
 Build outputs (`db/`, `incremental_db/`, `*.sof`, reports) and videos are excluded by `.gitignore`.
 

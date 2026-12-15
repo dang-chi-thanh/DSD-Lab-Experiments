@@ -1,0 +1,17 @@
+WARNING: src/imem.v:10: $readmemh(riscvtest.txt): Not enough words in the file for the requested range [0:63].
+VCD info: dumpfile logs/tb_mem.vcd opened for output.
+ok   imem  PC=00000000  instr=00500113
+ok   imem  PC=00000004  instr=00c00193
+ok   imem  PC=00000008  instr=ff718393
+ok   imem  PC=0000000c  instr=0023e233
+ok   imem  PC=0000004c  instr=0221a023
+ok   imem  PC=00000050  instr=00210063
+     imem  PC=00000054  instr=00000013 (unused word: nop)
+     dmem  we=0 a=96 wd=7 -> after edge rd=xxxxxxxx (not written)
+     dmem  we=1 before the edge rd=xxxxxxxx (write waits for the edge)
+ok   dmem  we=1 a=96 wd=7 -> after edge rd=00000007
+ok   dmem  read a=96  rd=00000007
+ok   dmem  read a=100 rd=00000019
+     dmem  read a=98  rd=00000007 (a[1:0] ignored: word address 24)
+PASS tb_mem
+tb/tb_mem.v:37: $finish called at 49000 (1ps)

@@ -1,0 +1,12 @@
+ok   mux2 s=0  -> d0              y=11111111
+ok   mux2 s=1  -> d1              y=22222222
+ok   mux3 s=00 -> d0 (register)   y=11111111
+ok   mux3 s=01 -> d1 (from W)     y=22222222
+ok   mux3 s=10 -> d2 (from M)     y=33333333
+ok   mux3 s=11 -> d2 (unused)     y=33333333
+ok    adder PC+4  0x40+4          y=00000044
+ok    adder PC+imm 0x20+(-8)      y=00000018
+ok    adder wrap-around           y=00000000
+     1000 random additions checked
+PASS tb_mux
+tb/tb_mux.v:36: $finish called at 1009000 (1ps)
