@@ -79,13 +79,17 @@ CPI = 1, so `fib` takes 119 × 20 ns = 2.38 µs at 50 MHz.
 | Exp. 5 (base processor) | 6 695 | 3 189 | 0 | 52.22 MHz |
 | Exp. 6 (`bne`, `ori`) | 5 508 | 3 189 | 0 | 44.07 MHz |
 
-Critical path (Exp. 5): `pcreg` → instruction ROM → register file → ALU → data memory → result mux → register file — the `lw` path of DDCA 7.3.4. On the board: `memfile` lights the PASS LED; `fib` gives word 10 = 0x37 (55) and word 15 = 0x262 (610) and halts (LEDG7).
+Critical path (Exp. 5): `pcreg` → instruction ROM → register file → ALU → data memory → result mux → register file — the `lw` path of DDCA 7.3.4. On the board: single-stepping `memfile` shows the LEDs of Table 22 for all 16 instructions and lights the PASS LED; `fib` gives word 10 = 0x37 (55), word 15 = 0x262 (610), `$s0` = R[16] = 0x3DB (987) and halts (LEDG7) after 0x77 = 119 instructions.
 
 | Reset | `lw` | `beq` | PASS |
 |---|---|---|---|
 | ![reset](evidence/photo_e5_reset.jpg) | ![lw](evidence/photo_e5_lw.jpg) | ![beq](evidence/photo_e5_beq.jpg) | ![pass](evidence/photo_e5_pass.jpg) |
 | **fib word 10** | **fib word 15** | **Exp. 6 word 21** | **Exp. 6 word 22** |
 | ![w10](evidence/photo_e5_word10.jpg) | ![w15](evidence/photo_e5_word15.jpg) | ![w21](evidence/photo_e6_word21.jpg) | ![w22](evidence/photo_e6_word22.jpg) |
+| **fib: LEDG7 on, 0x76 instr.** | **fib: 0x77 = 119 instr.** | **fib `$s0` = 0x3DB** | |
+| ![c76](evidence/photo_e5_fib_count76.jpg) | ![c77](evidence/photo_e5_fib_count77.jpg) | ![s0](evidence/photo_e5_fib_s0.jpg) | |
+
+![memfile single step: the 16 instructions with HEX = instruction, LEDR11-0 = ALUControl and control signals](evidence/photo_e5_memfile_steps.jpg)
 
 ![Exp 5 Flow Summary](evidence/e5_flow.png)
 ![lw datapath](evidence/f3_lw.png)
