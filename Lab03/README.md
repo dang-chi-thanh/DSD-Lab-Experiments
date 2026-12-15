@@ -75,6 +75,12 @@ State diagrams, State Machine Viewer, RAM Summary and Flow Summaries: [`evidence
 | **Ex3 pedestrian / fast mode** | **Ex4** | **Ex5** |
 | ![Ex3 ped](evidence/ex3_ped.jpg) | ![Ex4](evidence/ex4_photos.jpg) | ![Ex5](evidence/ex5_photos.jpg) |
 
+![Ex2: reset and the state after each of the 11 bits of the test table](evidence/ex2_bits.jpg)
+
+| Ex5 memory full (len = 10, LEDG2 on, KEY1 ignored) | Ex5 State Machine Viewer (REC, WRITE, PLAY) |
+|---|---|
+| ![Ex5 full](evidence/ex5_full.jpg) | ![Ex5 SM](evidence/ex5_sm.png) |
+
 | Moore "1011" | Mealy "1011" | Traffic light | Recorder |
 |---|---|---|---|
 | ![Moore](evidence/fsm_moore.png) | ![Mealy](evidence/fsm_mealy.png) | ![TL](evidence/fsm_tl.png) | ![Rec](evidence/fsm_rec.png) |
